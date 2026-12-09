@@ -39,9 +39,7 @@ function renderServices(selectedStatus = "All") {
     const filteredServices =
         selectedStatus === "All"
             ? services
-            : services.filter(
-                service => service.status === selectedStatus
-            );
+            : services.filter(service => service.status === selectedStatus);
 
     if (filteredServices.length === 0) {
 
@@ -77,7 +75,7 @@ filter.addEventListener("change", function () {
     renderServices(this.value);
 });
 
-const form = document.getElementById("incident-preview");
+const form = document.getElementById("incident-form");
 
 form.addEventListener("submit", function (e) {
 
