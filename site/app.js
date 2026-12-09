@@ -6,8 +6,8 @@ const services = [
     },
     {
         name: "Payments API",
-        status: "Degraded",
-        update: "Payment confirmations may take longer than usual."
+        status: "Operational",
+        update: "Payment services have been restored."
     },
     {
         name: "Notification Service",
@@ -77,7 +77,7 @@ filter.addEventListener("change", function () {
     renderServices(this.value);
 });
 
-const form = document.getElementById("incident-form");
+const form = document.getElementById("incident-preview");
 
 form.addEventListener("submit", function (e) {
 
@@ -110,10 +110,7 @@ form.addEventListener("submit", function (e) {
         valid = false;
     }
 
-    if (
-        summary.length < 10 ||
-        summary.length > 120
-    ) {
+    if (summary.length < 10 || summary.length > 120) {
         summaryError.textContent =
             "Summary must be between 10 and 120 characters.";
         valid = false;

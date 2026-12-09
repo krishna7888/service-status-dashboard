@@ -8,110 +8,116 @@
 </head>
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <header>
-            <h1>Service Status Dashboard</h1>
-            <p class="subtitle">IT Operations · Demo Environment</p>
-            <span class="release-badge">Release v1</span>
-        </header>
+    <header>
+        <h1>Service Status Dashboard</h1>
+        <p class="subtitle">IT Operations · Demo Environment</p>
+        <span class="release-badge">Release v2</span>
+    </header>
 
-        <section class="summary">
-            <h2>Some services are affected</h2>
+    <section class="summary">
 
-            <div class="stats">
-                <div class="stat operational">
-                    <strong>1</strong>
-                    <span>Operational</span>
-                </div>
+        <h2>Some services are affected</h2>
 
-                <div class="stat degraded">
-                    <strong>1</strong>
-                    <span>Degraded</span>
-                </div>
+        <div class="stats">
 
-                <div class="stat outage">
-                    <strong>1</strong>
-                    <span>Outage</span>
-                </div>
+            <div class="stat operational">
+                <strong>2</strong>
+                <span>Operational</span>
             </div>
-        </section>
 
-        <section class="services-section">
+            <div class="stat degraded">
+                <strong>0</strong>
+                <span>Degraded</span>
+            </div>
 
-            <label for="statusFilter">Filter by Status</label>
+            <div class="stat outage">
+                <strong>1</strong>
+                <span>Outage</span>
+            </div>
 
-            <select id="statusFilter">
-                <option value="All">All statuses</option>
-                <option value="Operational">Operational</option>
-                <option value="Degraded">Degraded</option>
-                <option value="Outage">Outage</option>
-            </select>
+        </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Service</th>
-                        <th>Status</th>
-                        <th>Update</th>
-                    </tr>
-                </thead>
+    </section>
 
-                <tbody id="serviceTableBody">
-                </tbody>
-            </table>
+    <section class="services-section">
 
-            <p id="emptyState" class="empty-state"></p>
+        <label for="statusFilter">Filter by Status</label>
 
-        </section>
+        <select id="statusFilter">
+            <option value="All">All statuses</option>
+            <option value="Operational">Operational</option>
+            <option value="Degraded">Degraded</option>
+            <option value="Outage">Outage</option>
+        </select>
 
-        <section class="incident-section">
+        <table>
 
-            <h2>Report an Incident</h2>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
 
-            <form id="incident-form">
+            <tbody id="serviceTableBody"></tbody>
 
-                <div class="form-group">
-                    <label for="serviceSelect">Service</label>
+        </table>
 
-                    <select id="serviceSelect">
-                        <option value="">Select a service</option>
-                        <option value="Employee Portal">Employee Portal</option>
-                        <option value="Payments API">Payments API</option>
-                        <option value="Notification Service">Notification Service</option>
-                    </select>
+        <p id="emptyState" class="empty-state"></p>
 
-                    <small class="error" id="serviceError"></small>
-                </div>
+    </section>
 
-                <div class="form-group">
+    <section class="incident-section">
 
-                    <label for="summary">
-                        Incident Summary
-                    </label>
+        <h2>Report an Incident</h2>
 
-                    <textarea
-                        id="summary"
-                        rows="5"
-                        placeholder="Enter incident summary"></textarea>
+        <!-- INTENTIONAL ERROR FOR FAILED DEPLOYMENT -->
+        <form id="incident-preview">
 
-                    <small class="error" id="summaryError"></small>
+            <div class="form-group">
 
-                </div>
+                <label for="serviceSelect">Service</label>
 
-                <button type="submit">
-                    Submit demo report
-                </button>
+                <select id="serviceSelect">
+                    <option value="">Select a service</option>
+                    <option value="Employee Portal">Employee Portal</option>
+                    <option value="Payments API">Payments API</option>
+                    <option value="Notification Service">Notification Service</option>
+                </select>
 
-                <p id="successMessage" class="success"></p>
+                <small id="serviceError" class="error"></small>
 
-            </form>
+            </div>
 
-        </section>
+            <div class="form-group">
 
-    </div>
+                <label for="summary">Incident Summary</label>
 
-    <script src="app.js"></script>
+                <textarea
+                    id="summary"
+                    rows="5"
+                    placeholder="Enter incident summary"></textarea>
+
+                <small id="summaryError" class="error"></small>
+
+            </div>
+
+            <button type="submit">
+                Submit demo report
+            </button>
+
+            <p id="successMessage" class="success"></p>
+
+        </form>
+
+    </section>
+
+</div>
+
+<script src="app.js"></script>
 
 </body>
 </html>
