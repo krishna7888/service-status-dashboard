@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Service Status Dashboard</h1>
+            <p class="subtitle">IT Operations · Demo Environment</p>
+            <span class="release-badge">Release v1</span>
+        </header>
+
+        <section class="summary">
+            <h2>Some services are affected</h2>
+
+            <div class="stats">
+                <div class="stat operational">
+                    <strong>1</strong>
+                    <span>Operational</span>
+                </div>
+
+                <div class="stat degraded">
+                    <strong>1</strong>
+                    <span>Degraded</span>
+                </div>
+
+                <div class="stat outage">
+                    <strong>1</strong>
+                    <span>Outage</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section">
+
+            <label for="statusFilter">Filter by Status</label>
+
+            <select id="statusFilter">
+                <option value="All">All statuses</option>
+                <option value="Operational">Operational</option>
+                <option value="Degraded">Degraded</option>
+                <option value="Outage">Outage</option>
+            </select>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+
+                <tbody id="serviceTableBody">
+                </tbody>
+            </table>
+
+            <p id="emptyState" class="empty-state"></p>
+
+        </section>
+
+        <section class="incident-section">
+
+            <h2>Report an Incident</h2>
+
+            <form id="incident-form">
+
+                <div class="form-group">
+                    <label for="serviceSelect">Service</label>
+
+                    <select id="serviceSelect">
+                        <option value="">Select a service</option>
+                        <option value="Employee Portal">Employee Portal</option>
+                        <option value="Payments API">Payments API</option>
+                        <option value="Notification Service">Notification Service</option>
+                    </select>
+
+                    <small class="error" id="serviceError"></small>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="summary">
+                        Incident Summary
+                    </label>
+
+                    <textarea
+                        id="summary"
+                        rows="5"
+                        placeholder="Enter incident summary"></textarea>
+
+                    <small class="error" id="summaryError"></small>
+
+                </div>
+
+                <button type="submit">
+                    Submit demo report
+                </button>
+
+                <p id="successMessage" class="success"></p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

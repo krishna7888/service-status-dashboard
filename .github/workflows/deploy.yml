@@ -1,0 +1,70 @@
+name: Validate and Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Required Files Exist
+        run: |
+          test -f site/index.html
+          test -f site/styles.css
+          test -f site/app.js
+
+      - name: Check Files Are Not Empty
+        run: |
+          test -s site/index.html
+          test -s site/styles.css
+          test -s site/app.js
+
+      - name: Check Dashboard Heading
+        run: |
+          grep -q "Service Status Dashboard" site/index.html
+
+      - name: Check Required Form ID
+        run: |
+          grep -q "incident-form" site/index.html
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JavaScript
+        run: |
+          node --check site/app.js
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/
+
+  deploy:
+
+    needs: validate
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

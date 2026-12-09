@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #666;
+}
+
+.release-badge {
+    display: inline-block;
+    margin-top: 12px;
+    background: #004aad;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.summary {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.summary h2 {
+    color: #c0392b;
+    margin-bottom: 15px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    flex: 1;
+    min-width: 150px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.operational {
+    background: #d4edda;
+    color: #155724;
+}
+
+.degraded {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.outage {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.services-section,
+.incident-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #f2f2f2;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.badge-operational {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-degraded {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-outage {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+button {
+    background: #004aad;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00337a;
+}
+
+.error {
+    color: red;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.success {
+    color: green;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.empty-state {
+    margin-top: 15px;
+    color: #e67e22;
+    font-weight: bold;
+}
+
+:focus {
+    outline: 3px solid #0078d7;
+}
+
+@media (max-width: 768px) {
+    .stats {
+        flex-direction: column;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
